@@ -1,10 +1,38 @@
-import createNextIntlPlugin from "next-intl/plugin";
+import path from "node:path";
 
-const withNextIntl = createNextIntlPlugin();
+// next-intl reads its request config through the `next-intl/config` import.
+// We alias it here instead of using `createNextIntlPlugin()`: the plugin
+// statically imports `@swc/core` (for message extraction we don't use), and
+// that native binary isn't available on the Hostinger build server, which
+// made loading this config file fail.
+const NEXT_INTL_REQUEST_CONFIG = "./i18n/request.ts";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   transpilePackages: ["next-intl", "framer-motion"],
+
+  // `next dev` (Turbopack)
+  turbopack: {
+    resolveAlias: {
+      "next-intl/config": NEXT_INTL_REQUEST_CONFIG,
+    },
+  },
+
+  // `next build --webpack`. Only added when not running Turbopack, which
+  // rejects a custom webpack config.
+  ...(process.env.TURBOPACK
+    ? {}
+    : {
+        webpack(config) {
+          config.resolve ??= {};
+          config.resolve.alias ??= {};
+          config.resolve.alias["next-intl/config"] = path.resolve(
+            config.context,
+            NEXT_INTL_REQUEST_CONFIG
+          );
+          return config;
+        },
+      }),
   compiler: {
     removeConsole: process.env.NODE_ENV === "production",
   },
@@ -124,4 +152,4 @@ const nextConfig = {
   },
 };
 
-export default withNextIntl(nextConfig);
+export default nextConfig;
