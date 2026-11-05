@@ -44,6 +44,30 @@ export const WEB_APPS = [
     domain: "chiragkushwaha.github.io",
     url: "https://chiragkushwaha.github.io/AdWizz/",
   },
+  {
+    id: "wtfdeals",
+    name: "WTF Deals",
+    domain: "wtfdeals.in",
+    url: "https://wtfdeals.in/",
+  },
+  {
+    id: "dalal",
+    name: "Dalal",
+    domain: "dalal.wtf",
+    url: "https://dalal.wtf/",
+  },
+  {
+    id: "philia",
+    name: "Philia",
+    domain: "thephilia.in",
+    url: "https://thephilia.in/",
+  },
+  {
+    id: "myneta",
+    name: "MyNeta",
+    domain: "myneta.vercel.app",
+    url: "https://myneta.vercel.app/",
+  },
 ] as const;
 
 const SYSTEM_STORAGE_KEY = "macOS-system-storage";

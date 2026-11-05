@@ -73,6 +73,34 @@ export const PROJECTS: Project[] = [
     operatingSystem: "Android",
   },
   {
+    name: "WTF Deals",
+    url: "https://wtfdeals.in/",
+    description:
+      "Made-to-order 3D printed toys in India: articulated flexi dragons and animals, fidget toys, desk buddies and custom name keychains.",
+    category: "ShoppingApplication",
+  },
+  {
+    name: "Dalal",
+    url: "https://dalal.wtf/",
+    description:
+      "Land records and cadastral plot finder — an independent viewer of public LDA government GIS plot records.",
+    category: "ReferenceApplication",
+  },
+  {
+    name: "Philia",
+    url: "https://thephilia.in/",
+    description:
+      "Ask someone you know an anonymous question and find out if the feeling is mutual; a private chat opens only when you both choose to.",
+    category: "SocialNetworkingApplication",
+  },
+  {
+    name: "MyNeta",
+    url: "https://myneta.vercel.app/",
+    description:
+      "Election transparency for India: self-declared assets, criminal cases, education, election results and legislative records for every sitting MP, in 23 languages.",
+    category: "ReferenceApplication",
+  },
+  {
     name: "Sacred Texts",
     url: "https://sacred-texts.xyz/",
     description:

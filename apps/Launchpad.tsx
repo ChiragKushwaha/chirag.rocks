@@ -107,6 +107,10 @@ import { ToonflixIcon } from "../components/icons/ToonflixIcon";
 import { SilentSyllableIcon } from "../components/icons/SilentSyllableIcon";
 import { ThePdfIcon } from "../components/icons/ThePdfIcon";
 import { AdWizzIcon } from "../components/icons/AdWizzIcon";
+import { WtfDealsIcon } from "../components/icons/WtfDealsIcon";
+import { DalalIcon } from "../components/icons/DalalIcon";
+import { PhiliaIcon } from "../components/icons/PhiliaIcon";
+import { MyNetaIcon } from "../components/icons/MyNetaIcon";
 import { PlaceholderApp } from "./PlaceholderApp";
 import { WebLinkApp } from "./WebLinkApp";
 import { SocialApp } from "./SocialApp";
@@ -565,6 +569,62 @@ export const APPS: AppDef[] = [
       />
     ),
     url: "https://chiragkushwaha.github.io/AdWizz/",
+  },
+  {
+    id: "wtfdeals",
+    name: "WTF Deals",
+    icon: WtfDealsIcon,
+    component: () => (
+      <WebLinkApp
+        title="WTF Deals"
+        url="https://wtfdeals.in/"
+        description="Made-to-order 3D printed toys — flexi dragons and animals, fidgets, desk buddies and custom name keychains, delivered across India."
+        icon={<WtfDealsIcon className="h-full w-full" />}
+      />
+    ),
+    url: "https://wtfdeals.in/",
+  },
+  {
+    id: "dalal",
+    name: "Dalal",
+    icon: DalalIcon,
+    component: () => (
+      <WebLinkApp
+        title="Dalal"
+        url="https://dalal.wtf/"
+        description="Find land records and plots on an independent viewer of public LDA government GIS cadastral data."
+        icon={<DalalIcon className="h-full w-full" />}
+      />
+    ),
+    url: "https://dalal.wtf/",
+  },
+  {
+    id: "philia",
+    name: "Philia",
+    icon: PhiliaIcon,
+    component: () => (
+      <WebLinkApp
+        title="Philia"
+        url="https://thephilia.in/"
+        description="Ask a friend or crush an anonymous question — identities are revealed only if the feeling is mutual."
+        icon={<PhiliaIcon className="h-full w-full" />}
+      />
+    ),
+    url: "https://thephilia.in/",
+  },
+  {
+    id: "myneta",
+    name: "MyNeta",
+    icon: MyNetaIcon,
+    component: () => (
+      <WebLinkApp
+        title="MyNeta"
+        url="https://myneta.vercel.app/"
+        description="Know your MP — assets, criminal cases, education and election results for every sitting MP, in 23 Indian languages."
+        icon={<MyNetaIcon className="h-full w-full" />}
+      />
+    ),
+    url: "https://myneta.vercel.app/",
   },
   {
     id: "x",

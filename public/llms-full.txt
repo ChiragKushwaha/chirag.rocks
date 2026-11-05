@@ -49,6 +49,10 @@ Chirag Kushwaha is a Full Stack Engineer specialized in crafting resilient web a
 - **thePDF** (https://thepdf.tech): Free, 100% private client-side PDF editor — edit text, sign with X.509 certificates, scan and convert with zero uploads.
 - **Silent Syllable** (https://silentsyllable.vercel.app): Learn the American Sign Language alphabet and numbers; the camera checks each hand shape on-device.
 - **AdWizz** (https://chiragkushwaha.github.io/AdWizz/): Free, open-source ad blocker for Android that blocks ads, pop-ups, trackers and scam sites in every app via an on-device DNS filter. No root, about 2 MB.
+- **WTF Deals** (https://wtfdeals.in): Made-to-order 3D printed toys in India: articulated flexi dragons and animals, fidget toys, desk buddies and custom name keychains.
+- **Dalal** (https://dalal.wtf): Land records and cadastral plot finder — an independent viewer of public LDA government GIS plot records.
+- **Philia** (https://thephilia.in): Ask someone you know an anonymous question and find out if the feeling is mutual; a private chat opens only when you both choose to.
+- **MyNeta** (https://myneta.vercel.app): Election transparency for India: self-declared assets, criminal cases, education, election results and legislative records for every sitting MP, in 23 languages.
 
 ## Contact & Inquiry
 - Email: Available via resume at https://chirag.rocks/Resume.pdf
