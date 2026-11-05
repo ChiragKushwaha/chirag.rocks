@@ -30,7 +30,8 @@ function App() {
 
   // Last user activity. Kept in a ref (not the store) so mouse movement
   // doesn't re-render the whole desktop or write to localStorage.
-  const lastActivityRef = useRef(Date.now());
+  // Set to "now" by the idle effect when it starts.
+  const lastActivityRef = useRef(0);
 
   const { isLocked, isInitialized, lock } = useAuth();
 
