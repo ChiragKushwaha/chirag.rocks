@@ -1,3 +1,4 @@
+import { useShallow } from "zustand/react/shallow";
 import React from "react";
 import { Fingerprint, Plus } from "lucide-react";
 import { SettingsGroup } from "../SettingsGroup";
@@ -6,7 +7,9 @@ import { useSystemStore } from "../../../store/systemStore";
 import { useTranslations } from "next-intl";
 
 export const TouchIDPasswordView = () => {
-  const { idleTimeoutSeconds, setIdleTimeoutSeconds } = useSystemStore();
+  const { idleTimeoutSeconds, setIdleTimeoutSeconds } = useSystemStore(
+    useShallow((s) => ({ idleTimeoutSeconds: s.idleTimeoutSeconds, setIdleTimeoutSeconds: s.setIdleTimeoutSeconds }))
+  );
   const t = useTranslations("SystemSettings.TouchIDPassword");
 
   const timeoutOptions = [

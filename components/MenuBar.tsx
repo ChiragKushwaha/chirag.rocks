@@ -1,3 +1,4 @@
+import { useShallow } from "zustand/react/shallow";
 import {
   Battery,
   Clipboard,
@@ -28,7 +29,9 @@ const SystemSettings = dynamic(() =>
 
 const WifiDisplay = () => {
   const t = useTranslations("MenuBar.Wifi");
-  const { wifiEnabled, toggleWifi } = useSystemStore();
+  const { wifiEnabled, toggleWifi } = useSystemStore(
+    useShallow((s) => ({ wifiEnabled: s.wifiEnabled, toggleWifi: s.toggleWifi }))
+  );
 
   const wifiIcon = (
     <div className="opacity-90 hover:bg-black/10 dark:hover:bg-white/10 p-1 rounded cursor-default">
@@ -101,7 +104,9 @@ const MenuButton: React.FC<{
   items: MenuItem[];
   bold?: boolean;
 }> = ({ id, label, items, bold }) => {
-  const { activeMenuId, setActiveMenu } = useMenuStore();
+  const { activeMenuId, setActiveMenu } = useMenuStore(
+    useShallow((s) => ({ activeMenuId: s.activeMenuId, setActiveMenu: s.setActiveMenu }))
+  );
   const isActive = activeMenuId === id;
   const buttonRef = React.useRef<HTMLButtonElement>(null);
   const [xOffset, setXOffset] = React.useState(0);
@@ -304,8 +309,12 @@ export const MenuBar: React.FC<{ lockScreenMode?: boolean }> = ({
     toggleNotificationCenter,
     isScreenMirroring,
     setScreenMirroring,
-  } = useSystemStore();
-  const { launchProcess } = useProcessStore();
+  } = useSystemStore(
+    useShallow((s) => ({ activeApp: s.activeApp, toggleNotificationCenter: s.toggleNotificationCenter, isScreenMirroring: s.isScreenMirroring, setScreenMirroring: s.setScreenMirroring }))
+  );
+  const { launchProcess } = useProcessStore(
+    useShallow((s) => ({ launchProcess: s.launchProcess }))
+  );
   const [isControlCenterOpen, setIsControlCenterOpen] = React.useState(false);
   const controlCenterRef = React.useRef<HTMLDivElement>(null);
 

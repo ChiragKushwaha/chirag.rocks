@@ -1,3 +1,4 @@
+import { useShallow } from "zustand/react/shallow";
 import { File, Folder, Search } from "lucide-react";
 import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
@@ -78,8 +79,12 @@ type SearchResult =
 
 export const Spotlight: React.FC = () => {
   const t = useTranslations("Spotlight");
-  const { isSpotlightOpen, toggleSpotlight } = useSystemStore();
-  const { launchProcess } = useProcessStore();
+  const { isSpotlightOpen, toggleSpotlight } = useSystemStore(
+    useShallow((s) => ({ isSpotlightOpen: s.isSpotlightOpen, toggleSpotlight: s.toggleSpotlight }))
+  );
+  const { launchProcess } = useProcessStore(
+    useShallow((s) => ({ launchProcess: s.launchProcess }))
+  );
 
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
@@ -89,11 +94,14 @@ export const Spotlight: React.FC = () => {
   // Focus input when opened
   useEffect(() => {
     if (isSpotlightOpen) {
+      setTimeout(() => inputRef.current?.focus(), 50);
+    } else {
+      // Clear on close (not on open) so text typed right after opening
+      // isn't wiped by a late reset.
       requestAnimationFrame(() => {
         setQuery("");
         setResults([]);
       });
-      setTimeout(() => inputRef.current?.focus(), 50);
     }
   }, [isSpotlightOpen]);
 

@@ -1,3 +1,4 @@
+import { useShallow } from "zustand/react/shallow";
 import React, { useEffect, useRef } from "react";
 import { useSystemStore } from "../../store/systemStore";
 import { useNotificationStore, Notification } from "../../store/notificationStore";
@@ -7,7 +8,9 @@ import { WidgetGrid } from "./WidgetGrid";
 
 export const NotificationCenter: React.FC = () => {
   const t = useTranslations("NotificationCenter");
-  const { isNotificationCenterOpen, toggleNotificationCenter } = useSystemStore();
+  const { isNotificationCenterOpen, toggleNotificationCenter } = useSystemStore(
+    useShallow((s) => ({ isNotificationCenterOpen: s.isNotificationCenterOpen, toggleNotificationCenter: s.toggleNotificationCenter }))
+  );
   const { notifications, removeNotification, clearAll } = useNotificationStore();
   const panelRef = useRef<HTMLDivElement>(null);
 

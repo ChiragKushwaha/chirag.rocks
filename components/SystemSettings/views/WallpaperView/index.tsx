@@ -1,3 +1,4 @@
+import { useShallow } from "zustand/react/shallow";
 import React from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
@@ -9,7 +10,9 @@ import { WallpaperGrid } from "./WallpaperGrid";
 import { WallpaperCustomPhotos } from "./WallpaperCustomPhotos";
 
 export const WallpaperView: React.FC = () => {
-  const { wallpaperName, setWallpaperName, isDark } = useSystemStore();
+  const { wallpaperName, setWallpaperName, isDark } = useSystemStore(
+    useShallow((s) => ({ wallpaperName: s.wallpaperName, setWallpaperName: s.setWallpaperName, isDark: s.isDark }))
+  );
   const t = useTranslations("SystemSettings.Wallpaper");
   const queryClient = useQueryClient();
 

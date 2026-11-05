@@ -63,6 +63,28 @@ export const Desktop: React.FC = () => {
   if (system.isBooting) return <BootScreen progress={bootProgress} />;
 
   return (
+    <>
+      {/* WCAG AAA Skip Links */}
+      <nav aria-label="Skip links" className="sr-only focus-within:not-sr-only">
+        <a
+          href="#main-desktop-area"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-10000 focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-md focus:shadow-xl focus:outline-none"
+        >
+          Skip to desktop content
+        </a>
+        <a
+          href="#main-menubar"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-48 focus:z-10000 focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-md focus:shadow-xl focus:outline-none"
+        >
+          Skip to menu bar
+        </a>
+        <a
+          href="#main-dock"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-96 focus:z-10000 focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-md focus:shadow-xl focus:outline-none"
+        >
+          Skip to applications dock
+        </a>
+      </nav>
     <main
       id="main-desktop-area"
       ref={constraintsRef}
@@ -112,5 +134,6 @@ export const Desktop: React.FC = () => {
       <div className="absolute top-[30px] inset-x-0 bottom-0 z-20 pointer-events-none"><WindowManager /></div>
       <div className="relative z-30"><Dock /></div>
     </main>
+    </>
   );
 };

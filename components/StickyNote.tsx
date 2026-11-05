@@ -1,3 +1,4 @@
+import { useShallow } from "zustand/react/shallow";
 import React, { useState, useRef, useEffect } from "react";
 import {
   useStickyNoteStore,
@@ -21,7 +22,9 @@ const colorMap = {
 
 export const StickyNote: React.FC<StickyNoteProps> = ({ note }) => {
   const { updateNote, removeNote, bringToFront } = useStickyNoteStore();
-  const { launchProcess } = useProcessStore();
+  const { launchProcess } = useProcessStore(
+    useShallow((s) => ({ launchProcess: s.launchProcess }))
+  );
   const [isDragging, setIsDragging] = useState(false);
   const [isResizing, setIsResizing] = useState(false);
   const [isHovered, setIsHovered] = useState(false);

@@ -1,3 +1,4 @@
+import { useShallow } from "zustand/react/shallow";
 import { X } from "lucide-react";
 import React, { useState } from "react";
 import { useAuth } from "../hooks/useAuth";
@@ -10,7 +11,9 @@ import { useTranslations } from "next-intl";
 export const LockScreen: React.FC = () => {
   const t = useTranslations("LockScreen");
   const { isLocked, isInitialized, unlock } = useAuth();
-  const { wallpaperName, theme, user, isDark } = useSystemStore();
+  const { wallpaperName, theme, user, isDark } = useSystemStore(
+    useShallow((s) => ({ wallpaperName: s.wallpaperName, theme: s.theme, user: s.user, isDark: s.isDark }))
+  );
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [showPasswordField, setShowPasswordField] = useState(true);

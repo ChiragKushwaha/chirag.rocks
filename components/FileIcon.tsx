@@ -1,4 +1,5 @@
 "use client";
+import { useShallow } from "zustand/react/shallow";
 import React from "react";
 import Image from "next/image";
 import { useSystemStore } from "../store/systemStore";
@@ -36,7 +37,9 @@ export const FileIcon: React.FC<FileIconProps> = ({
   onDoubleClick,
   onClick,
 }) => {
-  const { selectedFiles = [], user } = useSystemStore();
+  const { selectedFiles = [], user } = useSystemStore(
+    useShallow((s) => ({ selectedFiles: s.selectedFiles, user: s.user }))
+  );
   // Use prop if provided, otherwise fallback to store (Desktop behavior)
   const isSelected =
     selected !== undefined ? selected : selectedFiles.includes(name);

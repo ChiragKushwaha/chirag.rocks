@@ -1,3 +1,4 @@
+import { useShallow } from "zustand/react/shallow";
 import React, { useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useSystemStore } from "../store/systemStore";
@@ -42,7 +43,9 @@ export const ControlCenter: React.FC<ControlCenterProps> = ({
     setVolume,
     isScreenMirroring,
     setScreenMirroring,
-  } = useSystemStore();
+  } = useSystemStore(
+    useShallow((s) => ({ wifiEnabled: s.wifiEnabled, toggleWifi: s.toggleWifi, bluetoothEnabled: s.bluetoothEnabled, toggleBluetooth: s.toggleBluetooth, airdropEnabled: s.airdropEnabled, toggleAirdrop: s.toggleAirdrop, brightness: s.brightness, setBrightness: s.setBrightness, volume: s.volume, setVolume: s.setVolume, isScreenMirroring: s.isScreenMirroring, setScreenMirroring: s.setScreenMirroring }))
+  );
   const t = useTranslations("ControlCenter");
   const mediaStreamRef = useRef<MediaStream | null>(null);
 

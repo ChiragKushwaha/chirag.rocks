@@ -1,3 +1,4 @@
+import { useShallow } from "zustand/react/shallow";
 import React, { useRef } from "react";
 import Image from "next/image";
 import { useSystemStore } from "../store/systemStore";
@@ -63,13 +64,15 @@ interface DockItemProps {
   mouseX: number | null;
 }
 
-export const DockItem: React.FC<DockItemProps> = ({
+export const DockItem: React.FC<DockItemProps> = React.memo(function DockItem({
   name,
   label,
   icon,
   mouseX,
-}) => {
-  const { launchProcess } = useProcessStore();
+}) {
+  const { launchProcess } = useProcessStore(
+    useShallow((s) => ({ launchProcess: s.launchProcess }))
+  );
 
   // Optimization: Only subscribe to the existence of the process, not the entire array update
   // This prevents re-renders when other windows move/resize
@@ -80,7 +83,9 @@ export const DockItem: React.FC<DockItemProps> = ({
       )
   );
 
-  const { trashCount } = useSystemStore();
+  const { trashCount } = useSystemStore(
+    useShallow((s) => ({ trashCount: s.trashCount }))
+  );
 
   // Dynamic Icon Logic
   let displayIcon = icon;
@@ -264,4 +269,4 @@ export const DockItem: React.FC<DockItemProps> = ({
       />
     </div>
   );
-};
+});

@@ -56,6 +56,12 @@ const nextConfig = {
           },
         ],
       },
+      // Pages are served as HTML or Markdown depending on the Accept header
+      {
+        source:
+          "/:locale(en|es|fr|de|it|ja|zh|pt|ru|ko|nl|sv|da|no|fi|pl|tr|ar|hi|bn|vi|th|el|cs|hu|ro|uk|id|ms|hr|sk|sl|bg|sr|he)/:path*",
+        headers: [{ key: "Vary", value: "Accept" }],
+      },
       // Ensure .mjs files are served with correct MIME type for Web Workers
       {
         source: "/:path*.mjs",

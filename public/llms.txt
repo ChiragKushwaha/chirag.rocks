@@ -1,53 +1,35 @@
-# Chirag Kushwaha - Portfolio & macOS Web Desktop
-> Full Stack Engineer building high-performance web applications and native-fidelity browser experiences.
+# Chirag Kushwaha
 
-## Overview
-- **Name**: Chirag Kushwaha
-- **Role**: Full Stack Engineer / Systems & Frontend Architect
-- **Website**: https://chirag.rocks
-- **Location**: Bengaluru, Karnataka, India
-- **GitHub**: https://github.com/chirag-kushwaha
-- **LinkedIn**: https://linkedin.com/in/chirag-kushwaha
-- **Tech Stack**: TypeScript, React, Next.js, Web APIs, Tailwind CSS, Node.js, WebAssembly, OPFS, PWA
+> Portfolio of Chirag Kushwaha, a Full Stack Engineer in Bengaluru, India, who builds fast, native-feeling web apps that run in the browser. The site itself is an interactive macOS Big Sur–style desktop built with Next.js, React and TypeScript.
 
-## Key Projects
-1. **macOS Big Sur Web Desktop** (Current Project):
-   - Pixel-perfect recreation of macOS Big Sur running in the browser.
-   - Features: Window management, traffic lights, dock minimization with live window thumbnails, Launchpad, Spotlight search, Notification Center with live stocks and weather widgets, System Settings, Terminal, Calculator, PDF Viewer with resume preview.
-   - Web API Integrations:
-     - **Presentation API & Remote Playback / Cast**: Screen Mirroring & Cast to wireless displays.
-     - **Web Bluetooth API**: Device scanning & pairing in System Settings > Bluetooth.
-     - **Web Battery API**: Live hardware battery level and charging status in Menu Bar and System Settings.
-     - **Origin Private File System (OPFS)**: High-performance sandboxed local file storage with Service Worker caching.
-     - **Web Speech Synthesis API**: VoiceOver accessibility reader in System Settings > Accessibility.
-     - **Web Fullscreen API**: Windowed / Full-screen switching in System Settings > Displays.
-     - **Web Storage Estimate API**: Real-time quota and disk usage calculation.
+Every page is also available as Markdown: request it with the header `Accept: text/markdown`. Contact: chiragkushwaha1811+mac@gmail.com.
 
-2. **Sacred Texts** (https://sacred-texts.xyz):
-   - Ancient text exploration and restoration platform.
+## Pages
 
-3. **AlgoViz** (https://algorithms.sacred-texts.xyz):
-   - Interactive algorithm and data structure visualizer.
+- [Home](https://chirag.rocks/en): Interactive macOS-style desktop portfolio
+- [About](https://chirag.rocks/en/about): Background, projects and skills
+- [Contact](https://chirag.rocks/en/contact): Email and other ways to get in touch
+- [Terms & Privacy](https://chirag.rocks/en/terms): Terms of use, privacy and content-use policy
+- [Resume](https://chirag.rocks/Resume.pdf): Resume as a PDF
 
-4. **SpeakSpanish** (https://sp4nish.vercel.app):
-   - Language learning application with conversational voice drills.
+## Projects
 
-5. **Toonflix** (https://t00nflix.vercel.app):
-   - Streaming catalog and media experience for animated features.
+- [thePDF](https://thepdf.tech/): Free, 100% private in-browser PDF editor — edit, sign with X.509 certificates, scan and convert with no uploads
+- [Silent Syllable](https://silentsyllable.vercel.app/): Learn the ASL alphabet and numbers; your camera checks each hand shape on-device
+- [AdWizz](https://chiragkushwaha.github.io/AdWizz/): Free, open-source Android ad blocker — blocks ads, pop-ups and trackers in every app with an on-device DNS filter, no root
+- [Sacred Texts](https://sacred-texts.xyz/): The world's sacred literature — scripture, myth and the esoteric, beautifully read
+- [AlgoViz](https://algorithms.sacred-texts.xyz/): Animated, step-by-step visualizations of algorithms and data structures
+- [SpeakSpanish](https://sp4nish.vercel.app/): Learn Spanish one swipe at a time — 700+ words across 90 topics
+- [Toonflix](https://t00nflix.vercel.app/): Netflix-style reader for public-domain comics, manga and toons
 
-## Navigating This Website (For AI Agents & Web Crawlers)
-- **Home**: https://chirag.rocks/en
-- **Resume (Direct PDF)**: https://chirag.rocks/Resume.pdf
-- **Terminal App**: https://chirag.rocks/en?app=terminal
-- **PDF Resume Viewer**: https://chirag.rocks/en?app=preview
-- **System Settings**: https://chirag.rocks/en?app=settings
-- **Calculator**: https://chirag.rocks/en?app=calc
-- **Launchpad**: Accessible from the Dock (Rocket icon) or shortcut
-- **Spotlight Search**: Cmd+Space or Menu Bar search icon
-- **Sitemap**: https://chirag.rocks/sitemap.xml
-- **Robots**: https://chirag.rocks/robots.txt
-- **LLM Full Context**: https://chirag.rocks/llms-full.txt
+## Profiles
 
-## Accessibility & Standards
-- Built to WCAG AAA standards with skip-navigation landmarks, ARIA live regions, keyboard navigation (Tab/Shift+Tab/Enter/Escape/Arrows), high color contrast, and prefers-reduced-motion support.
-- PWA Builder compliant with offline caching, maskable icons, and window controls overlay.
+- [GitHub](https://github.com/ChiragKushwaha): Source code and open-source work
+- [LinkedIn](https://www.linkedin.com/in/chirag-kushwaha/): Work history
+- [LeetCode](https://leetcode.com/u/ChiragKushwaha/): Problem-solving profile
+- [X](https://x.com/ChiragKushwaha_): Updates
+
+## Optional
+
+- [Full context](https://chirag.rocks/llms-full.txt): Detailed description of the macOS desktop and its features
+- [Sitemap](https://chirag.rocks/sitemap.xml): All pages in every language

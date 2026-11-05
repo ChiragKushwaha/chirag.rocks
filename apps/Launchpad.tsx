@@ -1,3 +1,4 @@
+import { useShallow } from "zustand/react/shallow";
 import React, {
   useState,
   useRef,
@@ -103,6 +104,9 @@ import { SacredTextsIcon } from "../components/icons/SacredTextsIcon";
 import { AlgoVizIcon } from "../components/icons/AlgoVizIcon";
 import { SpeakSpanishIcon } from "../components/icons/SpeakSpanishIcon";
 import { ToonflixIcon } from "../components/icons/ToonflixIcon";
+import { SilentSyllableIcon } from "../components/icons/SilentSyllableIcon";
+import { ThePdfIcon } from "../components/icons/ThePdfIcon";
+import { AdWizzIcon } from "../components/icons/AdWizzIcon";
 import { PlaceholderApp } from "./PlaceholderApp";
 import { WebLinkApp } from "./WebLinkApp";
 import { SocialApp } from "./SocialApp";
@@ -521,6 +525,48 @@ export const APPS: AppDef[] = [
     url: "https://t00nflix.vercel.app/",
   },
   {
+    id: "silent-syllable",
+    name: "Silent Syllable",
+    icon: SilentSyllableIcon,
+    component: () => (
+      <WebLinkApp
+        title="Silent Syllable"
+        url="https://silentsyllable.vercel.app/"
+        description="Learn the ASL alphabet with your camera — it checks each hand shape as you sign, fully on-device."
+        icon={<SilentSyllableIcon className="h-full w-full" />}
+      />
+    ),
+    url: "https://silentsyllable.vercel.app/",
+  },
+  {
+    id: "thepdf",
+    name: "thePDF",
+    icon: ThePdfIcon,
+    component: () => (
+      <WebLinkApp
+        title="thePDF"
+        url="https://thepdf.tech/"
+        description="Edit, sign and scan PDFs free — a 100% private, in-browser PDF editor with zero uploads."
+        icon={<ThePdfIcon className="h-full w-full" />}
+      />
+    ),
+    url: "https://thepdf.tech/",
+  },
+  {
+    id: "adwizz",
+    name: "AdWizz",
+    icon: AdWizzIcon,
+    component: () => (
+      <WebLinkApp
+        title="AdWizz"
+        url="https://chiragkushwaha.github.io/AdWizz/"
+        description="Free, open-source ad blocker for Android — blocks ads, pop-ups and trackers in every app. No root, about 2 MB."
+        icon={<AdWizzIcon className="h-full w-full" />}
+      />
+    ),
+    url: "https://chiragkushwaha.github.io/AdWizz/",
+  },
+  {
     id: "x",
     name: "X",
     icon: XIcon,
@@ -652,7 +698,9 @@ const LaunchpadItem: React.FC<{
 };
 
 export const Launchpad: React.FC = () => {
-  const { launchProcess, closeProcess, processes } = useProcessStore();
+  const { launchProcess, closeProcess, processes } = useProcessStore(
+    useShallow((s) => ({ launchProcess: s.launchProcess, closeProcess: s.closeProcess, processes: s.processes }))
+  );
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedIndex, setSelectedIndex] = useState<number>(-1);

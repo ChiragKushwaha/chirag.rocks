@@ -1,3 +1,4 @@
+import { useShallow } from "zustand/react/shallow";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useProcessStore } from "../../store/processStore";
 import { useMenuStore } from "../../store/menuStore";
@@ -19,10 +20,14 @@ export const WindowFrame: React.FC<WindowFrameProps> = React.memo(
       updateWindowPosition,
       resizeProcess,
       snapWindow,
-    } = useProcessStore();
+    } = useProcessStore(
+    useShallow((s) => ({ closeProcess: s.closeProcess, maximizeProcess: s.maximizeProcess, focusProcess: s.focusProcess, updateWindowPosition: s.updateWindowPosition, resizeProcess: s.resizeProcess, snapWindow: s.snapWindow }))
+  );
 
     const captureAndMinimize = useWindowThumbnail();
-    const { openContextMenu, closeContextMenu } = useMenuStore();
+    const { openContextMenu, closeContextMenu } = useMenuStore(
+    useShallow((s) => ({ openContextMenu: s.openContextMenu, closeContextMenu: s.closeContextMenu }))
+  );
     const windowRef = useRef<HTMLDivElement>(null);
 
     // State
@@ -380,7 +385,7 @@ export const WindowFrame: React.FC<WindowFrameProps> = React.memo(
           top: process.isMaximized ? "0" : undefined,
           left: process.isMaximized ? "0" : undefined,
           transition: process.isMinimizing
-            ? "all 0.5s cubic-bezier(0.25, 1, 0.5, 1)"
+            ? "transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1), clip-path 0.5s cubic-bezier(0.25, 1, 0.5, 1), border-radius 0.5s cubic-bezier(0.25, 1, 0.5, 1)"
             : "none",
           // @ts-expect-error - Custom CSS properties for animation keyframes
           "--restore-from-x": `${targetX}px`,

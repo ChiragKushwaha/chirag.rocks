@@ -5,7 +5,7 @@ Chirag Kushwaha is a Full Stack Engineer specialized in crafting resilient web a
 
 - **Primary URL**: https://chirag.rocks
 - **Canonical API**: https://chirag.rocks/api
-- **Source Code / Repositories**: https://github.com/chirag-kushwaha
+- **Source Code / Repositories**: https://github.com/ChiragKushwaha
 - **Professional Network**: https://linkedin.com/in/chirag-kushwaha
 
 ## Core Competencies
@@ -46,8 +46,11 @@ Chirag Kushwaha is a Full Stack Engineer specialized in crafting resilient web a
 - **AlgoViz** (https://algorithms.sacred-texts.xyz): Visual dynamic programming, graph algorithms, and sorting simulator.
 - **SpeakSpanish** (https://sp4nish.vercel.app): Interactive audio and conversational language instruction platform.
 - **Toonflix** (https://t00nflix.vercel.app): Animated video streaming interface.
+- **thePDF** (https://thepdf.tech): Free, 100% private client-side PDF editor — edit text, sign with X.509 certificates, scan and convert with zero uploads.
+- **Silent Syllable** (https://silentsyllable.vercel.app): Learn the American Sign Language alphabet and numbers; the camera checks each hand shape on-device.
+- **AdWizz** (https://chiragkushwaha.github.io/AdWizz/): Free, open-source ad blocker for Android that blocks ads, pop-ups, trackers and scam sites in every app via an on-device DNS filter. No root, about 2 MB.
 
 ## Contact & Inquiry
 - Email: Available via resume at https://chirag.rocks/Resume.pdf
-- GitHub: https://github.com/chirag-kushwaha
+- GitHub: https://github.com/ChiragKushwaha
 - LinkedIn: https://linkedin.com/in/chirag-kushwaha

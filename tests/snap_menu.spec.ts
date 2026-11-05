@@ -14,6 +14,8 @@ test.describe("Window Traffic Lights & Snap Menu Light/Dark Mode", () => {
 
     const windowFrame = page.locator(".window-frame").last();
     await expect(windowFrame).toBeVisible();
+    // Let the open animation finish so the button doesn't move under the cursor
+    await expect(windowFrame).not.toHaveClass(/animate-window-open/);
 
     // Find the green traffic light button
     const greenBtn = windowFrame.locator('button[aria-label="Zoom or Fullscreen"]');

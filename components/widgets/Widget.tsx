@@ -1,3 +1,4 @@
+import { useShallow } from "zustand/react/shallow";
 import React from "react";
 import { useProcessStore } from "../../store/processStore";
 import dynamic from "next/dynamic";
@@ -20,7 +21,9 @@ interface WidgetProps {
 }
 
 export const Widget: React.FC<WidgetProps> = ({ size, type }) => {
-  const { launchProcess } = useProcessStore();
+  const { launchProcess } = useProcessStore(
+    useShallow((s) => ({ launchProcess: s.launchProcess }))
+  );
 
   const handleClick = () => {
     switch (type) {

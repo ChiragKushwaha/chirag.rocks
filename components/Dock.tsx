@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import { useShallow } from "zustand/react/shallow";
+import React from "react";
 import { useTranslations } from "next-intl";
 import { initialDockItems } from "../config/dock";
 import { DockItem } from "./DockItem";
@@ -8,8 +9,10 @@ import { DockMinimizedItem } from "./DockMinimizedItem";
 export const Dock: React.FC = () => {
   const t = useTranslations("Dock");
   const tApps = useTranslations("Apps");
-  const [mouseX, setMouseX] = useState<number | null>(null);
-  const { processes } = useProcessStore();
+  // Only minimized windows are shown here, so ignore moves/focus changes
+  const minimized = useProcessStore(
+    useShallow((s) => s.processes.filter((p) => p.isMinimized || p.isMinimizing))
+  );
 
   return (
     <nav
@@ -31,8 +34,6 @@ export const Dock: React.FC = () => {
             list-none m-0
           "
         style={{ height: "auto", minHeight: "5rem" }}
-        onMouseMove={(e) => setMouseX(e.clientX)}
-        onMouseLeave={() => setMouseX(null)}
       >
         {initialDockItems.map((item) => (
           <li key={item.name} className="shrink-0">
@@ -40,7 +41,7 @@ export const Dock: React.FC = () => {
               name={item.name}
               label={tApps(item.name.replace(/\s+/g, ""))}
               icon={item.icon}
-              mouseX={mouseX}
+              mouseX={null}
             />
           </li>
         ))}
@@ -51,9 +52,7 @@ export const Dock: React.FC = () => {
         </li>
 
         {/* Minimized Windows */}
-        {processes
-          .filter((p) => p.isMinimized || p.isMinimizing)
-          .map((p) => (
+        {minimized.map((p) => (
             <li key={p.pid} className="shrink-0">
               <DockMinimizedItem process={p} />
             </li>
@@ -65,7 +64,7 @@ export const Dock: React.FC = () => {
             name="Trash"
             label={tApps("Trash")}
             icon="trash"
-            mouseX={mouseX}
+            mouseX={null}
           />
         </li>
       </ul>

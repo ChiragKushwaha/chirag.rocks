@@ -1,3 +1,4 @@
+import { useShallow } from "zustand/react/shallow";
 import React, { useMemo } from "react";
 import Image from "next/image";
 import { useProcessStore } from "../store/processStore";
@@ -97,7 +98,9 @@ export function getAppIconUrl(process: { id: string; icon?: any; title?: string 
 export const DockMinimizedItem: React.FC<DockMinimizedItemProps> = ({
   process,
 }) => {
-  const { focusProcess } = useProcessStore();
+  const { focusProcess } = useProcessStore(
+    useShallow((s) => ({ focusProcess: s.focusProcess }))
+  );
   const iconUrl = useMemo(() => getAppIconUrl(process), [process]);
 
   // Compute proportional preview width and height based on the window's actual dimensions

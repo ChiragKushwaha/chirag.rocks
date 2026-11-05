@@ -1,9 +1,12 @@
+import { useShallow } from "zustand/react/shallow";
 import React from "react";
 import { useProcessStore } from "../store/processStore";
 import { WindowFrame } from "./window/WindowFrame";
 
 export const WindowManager: React.FC = () => {
-  const { processes } = useProcessStore();
+  const { processes } = useProcessStore(
+    useShallow((s) => ({ processes: s.processes }))
+  );
 
   return (
     <div className="absolute inset-0 pointer-events-none z-10">

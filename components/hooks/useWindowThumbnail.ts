@@ -1,3 +1,4 @@
+import { useShallow } from "zustand/react/shallow";
 import { useCallback } from "react";
 import html2canvas from "html2canvas-pro";
 import { useProcessStore } from "../../store/processStore";
@@ -7,7 +8,9 @@ import { useProcessStore } from "../../store/processStore";
  * Uses html2canvas-pro for accurate rendering of window content.
  */
 export function useWindowThumbnail() {
-  const { setThumbnail, minimizeProcess } = useProcessStore();
+  const { setThumbnail, minimizeProcess } = useProcessStore(
+    useShallow((s) => ({ setThumbnail: s.setThumbnail, minimizeProcess: s.minimizeProcess }))
+  );
 
   const captureAndMinimize = useCallback(
     async (pid: number, windowEl: HTMLElement | null) => {

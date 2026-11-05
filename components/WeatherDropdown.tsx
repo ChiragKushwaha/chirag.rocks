@@ -1,3 +1,4 @@
+import { useShallow } from "zustand/react/shallow";
 import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
@@ -34,7 +35,9 @@ export const WeatherDropdown: React.FC<WeatherDropdownProps> = ({
 }) => {
   const [mounted, setMounted] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const { launchProcess } = useProcessStore();
+  const { launchProcess } = useProcessStore(
+    useShallow((s) => ({ launchProcess: s.launchProcess }))
+  );
   const t = useTranslations("WeatherDropdown");
 
   // Search State

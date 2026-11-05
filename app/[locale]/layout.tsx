@@ -8,9 +8,14 @@ import type { Metadata, Viewport } from "next";
 
 import { routing } from "@/i18n/routing";
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages, getTranslations } from "next-intl/server";
+import {
+  getMessages,
+  getTranslations,
+  setRequestLocale,
+} from "next-intl/server";
 import { notFound } from "next/navigation";
 import "../globals.css";
+import { PROFILE, PROJECTS, SITE_URL } from "@/lib/siteProfile";
 
 // Font definitions removed
 
@@ -26,6 +31,11 @@ export const viewport: Viewport = {
     { media: "(prefers-color-scheme: dark)", color: "#1e1e1e" },
   ],
 };
+
+// Prerender every locale at build time (fast, cacheable HTML)
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
 
 export async function generateMetadata({
   params,
@@ -90,12 +100,10 @@ export async function generateMetadata({
     },
     icons: {
       icon: [
-        { url: "/apple-icon.webp", sizes: "any" },
-        { url: "/apple-icon.webp", sizes: "192x192", type: "image/webp" },
+        { url: "/icon-192.webp", sizes: "192x192", type: "image/webp" },
         { url: "/icon-512.webp", sizes: "512x512", type: "image/webp" },
       ],
-      apple: [{ url: "/apple-icon.webp", sizes: "192x192" }],
-      shortcut: "/apple-icon.webp",
+      apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
     },
     manifest: "/manifest.json",
     category: "technology",
@@ -116,6 +124,7 @@ export default async function RootLayout({
     notFound();
   }
 
+  setRequestLocale(locale);
   const messages = await getMessages();
   const t = await getTranslations({ locale, namespace: "SEO" });
 
@@ -126,14 +135,12 @@ export default async function RootLayout({
       {
         "@type": "Person",
         "@id": "https://chirag.rocks/#person",
-        name: "Chirag Kushwaha",
+        name: PROFILE.name,
         jobTitle: t("StructuredData.JobTitle"),
-        url: "https://chirag.rocks",
-        image: "https://chirag.rocks/apple-icon.webp",
-        sameAs: [
-          "https://github.com/chirag-kushwaha",
-          "https://linkedin.com/in/chirag-kushwaha",
-        ],
+        url: SITE_URL,
+        image: PROFILE.image,
+        email: `mailto:${PROFILE.email}`,
+        sameAs: Object.values(PROFILE.social),
         worksFor: [
           {
             "@type": "Organization",
@@ -146,20 +153,64 @@ export default async function RootLayout({
         ],
         address: {
           "@type": "PostalAddress",
-          addressLocality: "Bengaluru",
-          addressRegion: "Karnataka",
-          addressCountry: "IN",
+          addressLocality: PROFILE.location.city,
+          addressRegion: PROFILE.location.region,
+          addressCountry: PROFILE.location.country,
         },
         knowsAbout: [
           "Full Stack Development",
-          "React",
-          "Next.js",
-          "TypeScript",
-          "macOS",
+          ...PROFILE.skills,
           "Software Engineering",
-          "Progressive Web Apps",
-          "Web APIs",
         ],
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://chirag.rocks/#organization",
+        name: "chirag.rocks",
+        legalName: PROFILE.name,
+        url: SITE_URL,
+        logo: {
+          "@type": "ImageObject",
+          url: `${SITE_URL}/icon-512.webp`,
+          width: 512,
+          height: 512,
+        },
+        description: PROFILE.tagline,
+        email: PROFILE.email,
+        founder: { "@id": "https://chirag.rocks/#person" },
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: PROFILE.location.city,
+          addressRegion: PROFILE.location.region,
+          addressCountry: PROFILE.location.country,
+        },
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "customer support",
+          email: PROFILE.email,
+          url: `${SITE_URL}/${locale}/contact`,
+          availableLanguage: ["English", "Hindi"],
+        },
+        sameAs: Object.values(PROFILE.social),
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://chirag.rocks/#projects",
+        name: `Apps by ${PROFILE.name}`,
+        itemListElement: PROJECTS.map((p, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          item: {
+            "@type": "SoftwareApplication",
+            name: p.name,
+            url: p.url,
+            description: p.description,
+            applicationCategory: p.category,
+            operatingSystem: p.operatingSystem ?? "Web Browser",
+            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+            author: { "@id": "https://chirag.rocks/#person" },
+          },
+        })),
       },
       {
         "@type": "WebSite",
@@ -168,7 +219,7 @@ export default async function RootLayout({
         name: t("Title"),
         description: t("Description"),
         publisher: {
-          "@id": "https://chirag.rocks/#person",
+          "@id": "https://chirag.rocks/#organization",
         },
         potentialAction: {
           "@type": "SearchAction",
@@ -263,27 +314,6 @@ export default async function RootLayout({
         itemScope
         itemType="https://schema.org/WebPage"
       >
-        {/* WCAG AAA Skip Links */}
-        <nav aria-label="Skip links" className="sr-only focus-within:not-sr-only">
-          <a
-            href="#main-desktop-area"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-10000 focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-md focus:shadow-xl focus:outline-none"
-          >
-            Skip to desktop content
-          </a>
-          <a
-            href="#main-menubar"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-48 focus:z-10000 focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-md focus:shadow-xl focus:outline-none"
-          >
-            Skip to menu bar
-          </a>
-          <a
-            href="#main-dock"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-96 focus:z-10000 focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-md focus:shadow-xl focus:outline-none"
-          >
-            Skip to applications dock
-          </a>
-        </nav>
         <NextIntlClientProvider messages={messages}>
           <GlobalExternalLinkHandler>
             <Providers>

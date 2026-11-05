@@ -1,6 +1,6 @@
 import { type Page, expect } from "@playwright/test";
 
-/** The four external web-apps added to the Launchpad. */
+/** The external web-apps added to the Launchpad. */
 export const WEB_APPS = [
   {
     id: "sacred-texts",
@@ -25,6 +25,24 @@ export const WEB_APPS = [
     name: "Toonflix",
     domain: "t00nflix.vercel.app",
     url: "https://t00nflix.vercel.app/",
+  },
+  {
+    id: "silent-syllable",
+    name: "Silent Syllable",
+    domain: "silentsyllable.vercel.app",
+    url: "https://silentsyllable.vercel.app/",
+  },
+  {
+    id: "thepdf",
+    name: "thePDF",
+    domain: "thepdf.tech",
+    url: "https://thepdf.tech/",
+  },
+  {
+    id: "adwizz",
+    name: "AdWizz",
+    domain: "chiragkushwaha.github.io",
+    url: "https://chiragkushwaha.github.io/AdWizz/",
   },
 ] as const;
 

@@ -1,3 +1,4 @@
+import { useShallow } from "zustand/react/shallow";
 import { useState } from "react";
 import { useSystemStore } from "../../store/systemStore";
 import { useStickyNoteStore } from "../../store/stickyNoteStore";
@@ -12,8 +13,12 @@ export function useDesktopState() {
   const { isReady: assetsReady } = useIconManager();
   const system = useSystemStore();
   const { notes } = useStickyNoteStore();
-  const { openContextMenu } = useMenuStore();
-  const { launchProcess } = useProcessStore();
+  const { openContextMenu } = useMenuStore(
+    useShallow((s) => ({ openContextMenu: s.openContextMenu }))
+  );
+  const { launchProcess } = useProcessStore(
+    useShallow((s) => ({ launchProcess: s.launchProcess }))
+  );
 
   const [bootProgress, setBootProgress] = useState(10);
   const wallpaper = WallpaperManager.getWallpaperPath(system.wallpaperName, system.isDark ? "dark" : "light");

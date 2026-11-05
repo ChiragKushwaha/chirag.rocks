@@ -85,9 +85,9 @@ export const SetupWindow: React.FC<SetupWindowProps> = ({
             </div>
           </div>
 
-          <h1 className="text-[26px] font-bold text-center text-black dark:text-white mb-3 tracking-tight leading-tight">
+          <h2 className="text-[26px] font-bold text-center text-black dark:text-white mb-3 tracking-tight leading-tight">
             {title}
-          </h1>
+          </h2>
 
           {description && (
             <p className="text-[#6e6e73] dark:text-[#98989d] text-[13px] text-center mb-8 max-w-md leading-relaxed">

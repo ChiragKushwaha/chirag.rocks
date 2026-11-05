@@ -1,3 +1,4 @@
+import { useShallow } from "zustand/react/shallow";
 import React, { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useMenuStore, MenuItem } from "../store/menuStore";
@@ -161,7 +162,9 @@ const MenuList: React.FC<{ items: MenuItem[]; onClose: () => void }> = ({
 
 // --- Context Menu (Right Click) ---
 export const ContextMenu: React.FC = () => {
-  const { contextMenu, closeContextMenu } = useMenuStore();
+  const { contextMenu, closeContextMenu } = useMenuStore(
+    useShallow((s) => ({ contextMenu: s.contextMenu, closeContextMenu: s.closeContextMenu }))
+  );
   const ref = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = React.useState(false);
 

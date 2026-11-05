@@ -1,3 +1,4 @@
+import { useShallow } from "zustand/react/shallow";
 import { useQuery } from "@tanstack/react-query";
 import { fs } from "../../lib/FileSystem";
 import { useSystemStore } from "../../store/systemStore";
@@ -9,7 +10,9 @@ const SEED_FILES = [
 ];
 
 export const useFileSeeder = () => {
-  const { user, isBooting } = useSystemStore();
+  const { user, isBooting } = useSystemStore(
+    useShallow((s) => ({ user: s.user, isBooting: s.isBooting }))
+  );
 
   const { isLoading: isSeeding } = useQuery({
     queryKey: ["seed-files", user?.name],

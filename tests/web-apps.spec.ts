@@ -7,7 +7,7 @@ test.describe("External web-apps · Launchpad", () => {
     await openLaunchpad(page);
   });
 
-  test("all four external web-apps are registered", async ({ page }) => {
+  test("all external web-apps are registered", async ({ page }) => {
     for (const app of WEB_APPS) {
       await expect(
         page.getByRole("button", { name: `Launch ${app.name}` })
@@ -21,7 +21,7 @@ test.describe("External web-apps · Launchpad", () => {
       await search.fill(app.name);
       const tile = page.getByRole("button", { name: `Launch ${app.name}` });
       await expect(tile).toBeVisible();
-      await expect(tile.locator("svg").first()).toBeVisible();
+      await expect(tile.locator("svg, img").first()).toBeVisible();
     }
   });
 
@@ -50,7 +50,7 @@ test.describe("External web-apps · Launchpad", () => {
 });
 
 test.describe("External web-apps · Spotlight", () => {
-  test("all four web-apps are searchable in Spotlight", async ({ page }) => {
+  test("all web-apps are searchable in Spotlight", async ({ page }) => {
     await gotoDesktop(page);
     await openSpotlight(page);
     const box = page.getByRole("combobox");

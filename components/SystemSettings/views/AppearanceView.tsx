@@ -1,4 +1,5 @@
 "use client";
+import { useShallow } from "zustand/react/shallow";
 import React from "react";
 import { SettingsGroup } from "../SettingsGroup";
 import { SettingsRow } from "../SettingsRow";
@@ -17,7 +18,9 @@ const ACCENT_COLORS = [
 ];
 
 export const AppearanceView = () => {
-  const { theme, setTheme, isDark } = useSystemStore();
+  const { theme, setTheme, isDark } = useSystemStore(
+    useShallow((s) => ({ theme: s.theme, setTheme: s.setTheme, isDark: s.isDark }))
+  );
   const t = useTranslations("SystemSettings.Appearance");
 
   return (

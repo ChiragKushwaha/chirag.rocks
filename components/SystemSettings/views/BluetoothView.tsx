@@ -1,3 +1,4 @@
+import { useShallow } from "zustand/react/shallow";
 import React, { useState } from "react";
 import {
   Bluetooth,
@@ -15,7 +16,9 @@ import { useSystemStore } from "../../../store/systemStore";
 
 export const BluetoothView = () => {
   const t = useTranslations("SystemSettings.Bluetooth");
-  const { bluetoothEnabled, toggleBluetooth } = useSystemStore();
+  const { bluetoothEnabled, toggleBluetooth } = useSystemStore(
+    useShallow((s) => ({ bluetoothEnabled: s.bluetoothEnabled, toggleBluetooth: s.toggleBluetooth }))
+  );
   const [isScanning, setIsScanning] = useState(false);
   const [foundDevices, setFoundDevices] = useState<string[]>([]);
   const [scanMessage, setScanMessage] = useState<string | null>(null);
